@@ -1,0 +1,47 @@
+﻿<Window x:Class="WpfApp1.Windows.Mini.ApplicationDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1.Windows.Mini"
+        mc:Ignorable="d"
+         Title="Детали заявки" Height="350" Width="400">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="141*"/>
+            <ColumnDefinition Width="239*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10" Grid.ColumnSpan="2">
+            <TextBlock Text="Клиент:" FontWeight="Bold"/>
+            <TextBlock x:Name="ClientNameText"/>
+
+            <TextBlock Text="Дата:" FontWeight="Bold" Margin="0,10,0,0"/>
+            <TextBlock x:Name="DateText"/>
+
+            <TextBlock Text="Статус:" FontWeight="Bold" Margin="0,10,0,0"/>
+            <ComboBox x:Name="StatusComboBox" Width="150">
+                <ComboBoxItem Content="Новая"/>
+                <ComboBoxItem Content="Подтверждена"/>
+                <ComboBoxItem Content="Отменена"/>
+                <ComboBoxItem Content="В обработке"/>
+            </ComboBox>
+
+            <TextBlock Text="Стоимость:" FontWeight="Bold" Margin="0,10,0,0"/>
+            <TextBlock x:Name="CostText"/>
+
+            <TextBlock Text="Описание:" FontWeight="Bold" Margin="0,10,0,0"/>
+            <TextBlock x:Name="DescriptionText" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0" Grid.Column="1">
+            <Button Content="Сохранить" Width="80" Margin="5" Click="SaveButton_Click"/>
+            <Button Content="Закрыть" Width="80" Margin="5" Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,65 @@
+﻿<Window x:Class="WpfApp1.Windows.Mini.Appeals"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1.Windows.Mini"
+        mc:Ignorable="d"
+        Title="Заявки" Height="600" Width="900">
+    <DockPanel Margin="10">
+        <!-- Панель поиска и фильтра -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Center">
+            <TextBox x:Name="SearchTextBox" Width="200" 
+                     
+                     TextChanged="SearchTextBox_TextChanged"/>
+            <ComboBox x:Name="StatusFilterComboBox" Width="180" SelectionChanged="StatusFilterComboBox_SelectionChanged">
+                <ComboBoxItem Content="Все" IsSelected="True"/>
+                <ComboBoxItem Content="Новая"/>
+                <ComboBoxItem Content="Подтверждена"/>
+                <ComboBoxItem Content="Отменена"/>
+                <ComboBoxItem Content="В обработке"/>
+            </ComboBox>
+            <Button Content="Сброс фильтров" Click="ResetFiltersButton_Click"/>
+        </StackPanel>
+
+        <!-- DataGrid с заявками -->
+        <DataGrid x:Name="ApplicationsDataGrid" AutoGenerateColumns="False" IsReadOnly="True" 
+                  SelectionMode="Single" RowHeight="40" MouseDoubleClick="ApplicationsDataGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заявки" Binding="{Binding IdApplication}" Width="90"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="150"/>
+                <DataGridTextColumn Header="Дата заявки" Binding="{Binding ApplicationDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                <DataGridTemplateColumn Header="Статус" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="3" Padding="5,2">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#757575"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ApplicationStatus}" Value="Новая">
+                                                <Setter Property="Background" Value="#2196F3"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ApplicationStatus}" Value="Подтверждена">
+                                                <Setter Property="Background" Value="#4CAF50"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ApplicationStatus}" Value="Отменена">
+                                                <Setter Property="Background" Value="#F44336"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ApplicationStatus}" Value="В обработке">
+                                                <Setter Property="Background" Value="#FF9800"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding ApplicationStatus}" HorizontalAlignment="Center" Foreground="White" FontWeight="Bold"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Стоимость" Binding="{Binding Cost, StringFormat=C}" Width="100"/>
+                <DataGridTextColumn Header="Комментарий" Binding="{Binding Description}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
